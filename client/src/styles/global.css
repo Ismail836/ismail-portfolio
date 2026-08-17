@@ -111,6 +111,9 @@ textarea {
 
 .page-main {
   padding-bottom: 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
 }
 
 .hero-section {
@@ -119,7 +122,7 @@ textarea {
   gap: 2rem;
   align-items: start;
   min-height: calc(100vh - 140px);
-  padding: 2rem 0 4rem;
+  padding: 2rem 0 0;
 }
 
 .hero-copy {
@@ -383,7 +386,7 @@ textarea {
 
 .projects-section {
   position: relative;
-  padding: 4rem 0 2rem;
+  padding: 0;
 }
 
 .section-header {
@@ -605,7 +608,7 @@ textarea {
 }
 
 .dashboard-section {
-  padding: 3rem 0 1rem;
+  padding: 0;
 }
 
 .dashboard-grid {
@@ -654,4 +657,37 @@ textarea {
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--accent);
+}
+
+/* Light mode overrides for semi-transparent white hardcoded colors */
+.theme-light .section-decor {
+  color: rgba(15, 15, 15, 0.05);
+}
+
+.theme-light .project-card .project-tag {
+  border-color: rgba(15, 15, 15, 0.08);
+  background: rgba(15, 15, 15, 0.04);
+}
+
+.theme-light .contact-form input,
+.theme-light .contact-form textarea {
+  border-color: rgba(15, 15, 15, 0.1);
+  background: rgba(15, 15, 15, 0.04);
+}
+
+.theme-light .profile-frame {
+  background: rgba(15, 15, 15, 0.03);
+  border-color: rgba(15, 15, 15, 0.08);
+}
+
+.theme-light .social-link {
+  background: rgba(15, 15, 15, 0.03);
+}
+
+.theme-light .button-secondary {
+  background: rgba(15, 15, 15, 0.04);
+}
+
+.theme-light .glass-card {
+  background: rgba(255, 255, 255, 0.85);
 }

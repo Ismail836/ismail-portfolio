@@ -6,9 +6,19 @@ export const STORAGE = {
   tab: 'schedule_active_tab_v1',
 };
 
-export const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
-export const DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-export const HOURS = Array.from({ length: 13 }, (_, i) => i + 8);
+export const MONTH_LABELS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December'
+];
+export const DAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+export function getDaysInMonth(year, month) {
+  return new Date(year, month + 1, 0).getDate();
+}
+
+export function getFirstDayOfMonth(year, month) {
+  return new Date(year, month, 1).getDay();
+}
 
 export const DEFAULT_HABITS = [
   { id: 'wake', name: 'Wake up at 05:00 ⏰', goal: null, checks: {} },
@@ -69,11 +79,12 @@ export function pctClass(pct) {
 
 export function countTimetableFilled(timetable) {
   let filled = 0;
-  const total = DAYS.length * HOURS.length;
-  DAYS.forEach((day) => {
-    HOURS.forEach((hour) => {
-      if ((timetable[day]?.[hour] || '').trim()) filled += 1;
-    });
+  const currentYear = new Date().getFullYear();
+  const isLeap = (currentYear % 4 === 0 && currentYear % 100 !== 0) || currentYear % 400 === 0;
+  const total = isLeap ? 366 : 365;
+  
+  Object.values(timetable).forEach(val => {
+    if (val && String(val).trim()) filled += 1;
   });
   return { filled, total };
 }

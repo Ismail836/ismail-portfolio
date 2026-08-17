@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   getDayLabels,
   habitDoneCount,
@@ -6,6 +7,9 @@ import {
 } from '@/lib/schedule';
 
 export default function Habits({ habits, habitPeriod, onHabitsChange, onPeriodChange }) {
+  const [isAddingHabit, setIsAddingHabit] = useState(false);
+  const [newHabitName, setNewHabitName] = useState('');
+
   const days = getDayLabels(habitPeriod);
   const monthName = new Date().toLocaleString('en', { month: 'long', year: 'numeric' });
 
@@ -21,10 +25,12 @@ export default function Habits({ habits, habitPeriod, onHabitsChange, onPeriodCh
 
   const removeHabit = (id) => onHabitsChange(habits.filter((h) => h.id !== id));
 
-  const addHabit = () => {
-    const name = window.prompt('Habit name (e.g. Wake up at 05:00 ⏰)');
-    if (!name?.trim()) return;
-    onHabitsChange([...habits, { id: uid(), name: name.trim(), goal: null, checks: {} }]);
+  const submitHabit = (e) => {
+    e.preventDefault();
+    if (!newHabitName?.trim()) return;
+    onHabitsChange([...habits, { id: uid(), name: newHabitName.trim(), goal: null, checks: {} }]);
+    setNewHabitName('');
+    setIsAddingHabit(false);
   };
 
   const dailyPct = days.map((d) => {
@@ -60,9 +66,28 @@ export default function Habits({ habits, habitPeriod, onHabitsChange, onPeriodCh
               </button>
             ))}
           </div>
-          <button type="button" className="button button-secondary btn-sm" onClick={addHabit}>+ Habit</button>
+          {!isAddingHabit && (
+            <button type="button" className="button button-secondary btn-sm" onClick={() => setIsAddingHabit(true)}>+ Habit</button>
+          )}
         </div>
       </div>
+
+      {isAddingHabit && (
+        <form className="glass-card habit-add-form" onSubmit={submitHabit}>
+          <input 
+            type="text" 
+            autoFocus
+            placeholder="Habit name (e.g. Wake up at 05:00 ⏰)" 
+            value={newHabitName}
+            onChange={(e) => setNewHabitName(e.target.value)}
+            className="habit-add-input"
+          />
+          <div className="habit-add-actions">
+            <button type="button" className="button button-secondary btn-sm" onClick={() => setIsAddingHabit(false)}>Cancel</button>
+            <button type="submit" className="button button-primary btn-sm">Add</button>
+          </div>
+        </form>
+      )}
 
       <div className="habits-layout">
         <div className="habits-grid-wrap glass-card">
