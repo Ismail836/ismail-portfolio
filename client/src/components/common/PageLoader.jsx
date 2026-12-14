@@ -17,12 +17,13 @@ export default function PageLoader({ onComplete }) {
     setVisible(false);
     onCompleteRef.current?.();
     if (window.gsap?.from) {
-      window.gsap.from('.page-header, .hero-title, .hero-card, .section-header, .project-card, .contact-grid, .dashboard-card', {
-        y: 40,
+      window.gsap.from('.page-header, .hero-title, .profile-card, .social-card, .hero-card, .section-header, .project-card, .contact-grid, .dashboard-card', {
+        y: 30,
         opacity: 0,
-        duration: 1,
-        stagger: 0.12,
+        duration: 0.85,
+        stagger: 0.08,
         ease: 'power3.out',
+        clearProps: 'transform,opacity',
       });
     }
   }, []);
