@@ -7,6 +7,7 @@
     "setup": "node scripts/setup-esbuild.cjs",
     "dev": "node server/index.js",
     "build": "node node_modules/vite/bin/vite.js build --config client/vite.config.js",
+    "build:pages": "node node_modules/vite/bin/vite.js build --config client/vite.config.js --base=/ismail-portfolio/",
     "start": "node server/index.js",
     "preview": "npm run build && npm start"
   },

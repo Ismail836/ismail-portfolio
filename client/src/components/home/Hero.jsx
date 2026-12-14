@@ -39,7 +39,7 @@ export default function Hero() {
         <div className="profile-card glass-card interactive-card">
           <div className="profile-card-tag">Profile</div>
           <div className="profile-frame">
-            <img src="/profile.jpg" alt="Muhammad Ismail" className="profile-image" onError={(e) => { e.target.style.display = 'none'; }} />
+            <img src={`${import.meta.env.BASE_URL}profile.jpg`} alt="Muhammad Ismail" className="profile-image" onError={(e) => { e.target.style.display = 'none'; }} />
           </div>
           <p className="profile-copy">Your professional image is the first impression. Add a clear portrait here to personalize this portfolio.</p>
         </div>
