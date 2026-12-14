@@ -14,5 +14,13 @@
     "description": "A responsive, season-aware shopping experience that surfaces curated gift recommendations with polished glass-style UI elements.",
     "tags": ["Web UI", "Responsive", "Product Design"],
     "link": "https://eventful-cart.vercel.app"
+  },
+  {
+    "slug": "rogue-racers",
+    "title": "Rogue Racers",
+    "category": "Game Development",
+    "description": "An interactive racing game project with a dedicated website where players can download and play the release.",
+    "tags": ["Game Dev", "Racing", "Downloadable"],
+    "link": "https://ismail836.github.io/RougeRacer/"
   }
 ]
