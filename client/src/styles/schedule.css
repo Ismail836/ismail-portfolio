@@ -188,7 +188,7 @@
 
 .segmented-btn.is-active {
   background: var(--accent);
-  color: #090909;
+  color: var(--accent-on);
 }
 
 .btn-sm {
@@ -285,7 +285,7 @@
 }
 
 .habits-grid tfoot td {
-  background: rgba(223, 255, 0, 0.06);
+  background: var(--accent-soft);
   font-weight: 600;
   font-size: 0.75rem;
   color: var(--accent);
@@ -353,6 +353,11 @@
   background: linear-gradient(90deg, rgba(223, 255, 0, 0.7), var(--accent));
   border-radius: 4px;
   transition: width 0.35s ease;
+}
+
+.theme-light .mini-bar-fill,
+.theme-light .progress-bar-fill {
+  background: linear-gradient(90deg, #84cc16, var(--accent));
 }
 
 .habits-overall {
@@ -527,59 +532,6 @@
 }
 
 .theme-light .schedule-nav-btn.is-active {
-  color: #5a6b00;
-}
-
-/* Dashboard cards on index */
-.dashboard-section {
-  padding: 3rem 0 1rem;
-}
-
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.25rem;
-}
-
-.dashboard-card {
-  display: grid;
-  gap: 0.65rem;
-  padding: 1.5rem;
-  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-}
-
-.dashboard-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(223, 255, 0, 0.3);
-  box-shadow: 0 20px 50px rgba(223, 255, 0, 0.1);
-}
-
-.dashboard-card--featured {
-  border-color: rgba(223, 255, 0, 0.35);
-  background: linear-gradient(145deg, rgba(223, 255, 0, 0.08), rgba(255, 255, 255, 0.02));
-}
-
-.dashboard-card h3 {
-  margin: 0;
-  font-family: 'Syne', sans-serif;
-  font-size: 1.2rem;
-}
-
-.dashboard-card p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-
-.dashboard-card-icon {
-  font-size: 1.5rem;
-}
-
-.dashboard-card-link {
-  margin-top: 0.5rem;
-  font-size: 0.85rem;
-  font-weight: 700;
   color: var(--accent);
 }
 
@@ -612,10 +564,6 @@
 .theme-light .mini-bar,
 .theme-light .progress-bar {
   background: rgba(15, 15, 15, 0.08);
-}
-
-.theme-light .dashboard-card--featured {
-  background: linear-gradient(145deg, rgba(223, 255, 0, 0.15), rgba(15, 15, 15, 0.03));
 }
 
 .habit-add-form {
@@ -715,12 +663,12 @@
   background: var(--accent-soft);
   color: var(--accent);
   font-weight: 700;
-  border-color: rgba(223, 255, 0, 0.3);
+  border-color: var(--accent-border);
 }
 
 .theme-light .calendar-day.has-note {
-  color: #5a6b00;
-  border-color: #5a6b00;
+  color: var(--accent);
+  border-color: var(--accent-border);
 }
 
 /* Calendar Modal */
