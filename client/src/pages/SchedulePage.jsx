@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import '@/styles/schedule.css';
-import ThemeToggle from '@/components/common/ThemeToggle';
 import ScheduleStats from '@/components/schedule/ScheduleStats';
 import Timetable from '@/components/schedule/Timetable';
 import Habits from '@/components/schedule/Habits';
@@ -64,7 +63,6 @@ export default function SchedulePage() {
           <span className="eyebrow">Life game</span>
           <h1>{title}</h1>
         </div>
-        <ThemeToggle />
       </header>
 
       <ScheduleStats

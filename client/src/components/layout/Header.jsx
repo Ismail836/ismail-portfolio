@@ -1,5 +1,3 @@
-import ThemeToggle from '@/components/common/ThemeToggle';
-
 export default function Header({ backLink, title, eyebrow = 'Muhammad Ismail', subtitle }) {
   return (
     <header className="page-header container">
@@ -18,7 +16,6 @@ export default function Header({ backLink, title, eyebrow = 'Muhammad Ismail', s
           <h1>{title}</h1>
         </div>
       )}
-      <ThemeToggle />
     </header>
   );
 }

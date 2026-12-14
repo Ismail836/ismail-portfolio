@@ -10,9 +10,9 @@
 
 .schedule-header {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 1rem;
+  gap: 1.5rem;
   padding: 1.5rem 0 1rem;
 }
 
@@ -244,10 +244,6 @@
   background: rgba(10, 10, 10, 0.95);
 }
 
-.theme-light .habits-grid tbody td.habit-name {
-  background: #f5f6f8;
-}
-
 .habit-label {
   display: flex;
   align-items: center;
@@ -353,11 +349,6 @@
   background: linear-gradient(90deg, rgba(223, 255, 0, 0.7), var(--accent));
   border-radius: 4px;
   transition: width 0.35s ease;
-}
-
-.theme-light .mini-bar-fill,
-.theme-light .progress-bar-fill {
-  background: linear-gradient(90deg, #84cc16, var(--accent));
 }
 
 .habits-overall {
@@ -502,10 +493,6 @@
   border-top: 1px solid var(--border);
 }
 
-.theme-light .schedule-nav {
-  background: rgba(245, 246, 248, 0.92);
-}
-
 .schedule-nav-btn {
   display: flex;
   flex-direction: column;
@@ -531,10 +518,6 @@
   color: var(--accent);
 }
 
-.theme-light .schedule-nav-btn.is-active {
-  color: var(--accent);
-}
-
 @media (max-width: 900px) {
   .habits-layout {
     grid-template-columns: 1fr;
@@ -550,20 +533,6 @@
     grid-template-columns: 1fr;
     text-align: left;
   }
-
-  .schedule-header .theme-toggle {
-    justify-self: start;
-  }
-}
-
-/* Light mode overrides for schedule */
-.theme-light .timetable-grid .time-cell {
-  background: rgba(15, 15, 15, 0.03);
-}
-
-.theme-light .mini-bar,
-.theme-light .progress-bar {
-  background: rgba(15, 15, 15, 0.08);
 }
 
 .habit-add-form {
@@ -650,10 +619,6 @@
   border-color: var(--border);
 }
 
-.theme-light .calendar-day:not(.empty):hover {
-  background: rgba(15, 15, 15, 0.05);
-}
-
 .calendar-day.empty {
   cursor: default;
   pointer-events: none;
@@ -663,11 +628,6 @@
   background: var(--accent-soft);
   color: var(--accent);
   font-weight: 700;
-  border-color: var(--accent-border);
-}
-
-.theme-light .calendar-day.has-note {
-  color: var(--accent);
   border-color: var(--accent-border);
 }
 
@@ -681,10 +641,6 @@
   display: grid;
   place-items: center;
   padding: 1rem;
-}
-
-.theme-light .calendar-modal-overlay {
-  background: rgba(245, 246, 248, 0.8);
 }
 
 .calendar-modal {
@@ -731,10 +687,6 @@
   color: var(--text);
   padding: 1rem;
   resize: vertical;
-}
-
-.theme-light .calendar-modal-form textarea {
-  background: rgba(15, 15, 15, 0.03);
 }
 
 .calendar-modal-form textarea:focus {
